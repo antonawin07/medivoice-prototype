@@ -66,7 +66,6 @@ Try the live prototype hosted on Streamlit Cloud:
 -   Language barriers prevent adoption of English-centric health tools.
 
 #The MediVoice Solution
--   Zero Touch Interface: Speak naturally; no typing or tapping required.
 -   Multilingual Core: Supports Hindi, Tamil, Bengali, Marathi, and English out-of-the-box.
 -   Safety First: Confidence scoring prevents accidental dose logging from background noise.
 -   Offline Capable: Whisper Tiny model runs locally without internet after initial download.
@@ -83,16 +82,13 @@ Try the live prototype hosted on Streamlit Cloud:
 #Known Limitations
 -   Whisper Tiny model may struggle with heavy regional accents or background noise.
 -   streamlit-webrtc requires HTTPS in production (handled automatically by Streamlit Cloud).
--   Audio processing latency is ~3-5 seconds on free-tier cloud instances.
+-   Audio processing latency is ~3-5 seconds on free tier cloud instances.
 
----
 
-## 📄 License
+##License
 This project is licensed under the MIT License for educational and hackathon purposes.
 
----
-
-## 👥 Team
-**Antonawin07** - Full Stack Developer & AI Engineer
+#Team
+Antonawin07 - Aspiring Engineer
 
 *Built for Round 2 Hackathon Submission - November 2026*
