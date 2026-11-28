@@ -58,16 +58,44 @@ with st.sidebar:
 
 col1, col2 = st.columns([2, 1])
 
+from streamlit_webrtc import webrtc_streamer, AudioProcessorBase
+import numpy as np
+
+class MicRecorder(AudioProcessorBase):
+    def __init__(self):
+        self.frames = []
+    def recv(self, frame):
+        self.frames.append(frame.to_ndarray())
+        return frame
+
 with col1:
     st.subheader("Speak to MediVoice")
-    audio_file = st.file_uploader("Upload audio recording", type=["wav", "mp3", "m4a"])
-
-    if audio_file is not None:
-        audio_bytes = audio_file.read()
-        audio_hash = hashlib.sha256(audio_bytes).hexdigest()
-        if audio_hash != st.session_state.voice_audio_hash:
-            st.session_state.voice_result = None
-            st.session_state.action_completed = False
+    
+    ctx = webrtc_streamer(
+        key="voice-recorder",
+        audio_processor_factory=MicRecorder,
+        media_stream_constraints={"audio": True, "video": False},
+        rtc_configuration={"iceServers": [{"urls": ["stun:stun.l.google.com:19302"]}]},
+    )
+    
+    if ctx.state.playing:
+        st.info("🔴 Recording... Click 'Stop & Process' when done.")
+        
+        if st.button("🛑 Stop & Process"):
+            if ctx.audio_processor and ctx.audio_processor.frames:
+               
+                audio_data = np.concatenate(ctx.audio_processor.frames, axis=0)
+                audio_bytes = audio_data.tobytes()
+                audio_hash = hashlib.sha256(audio_bytes).hexdigest()
+                
+                if audio_hash != st.session_state.voice_audio_hash:
+                    st.session_state.voice_result = None
+                    st.session_state.action_completed = False
+                    
+            else:
+                st.warning("No audio detected. Please try again.")
+    else:
+        st.info(" Click 'Start' above to record your voice.")
 
         if st.button("Process recording", disabled=audio_hash == st.session_state.voice_audio_hash):
             with st.spinner("Processing voice..."):
