@@ -1,8 +1,11 @@
-import importlib
 import os
-from typing import Dict, Optional
 import tempfile
 import math
+from typing import Dict, Optional
+
+import whisper
+from gtts import gTTS
+
 
 class VoiceEngine:
     def __init__(self, model_size: str = "tiny"):
@@ -12,7 +15,6 @@ class VoiceEngine:
     
     def _load_model(self):
         try:
-            whisper = importlib.import_module("whisper")
             self.model = whisper.load_model(self.model_size)
             print(f" Loaded Whisper {self.model_size} model")
         except Exception as e:
@@ -56,7 +58,6 @@ class VoiceEngine:
     
     def generate_speech(self, text: str, language: str = "en") -> Optional[str]:
         try:
-            gTTS = importlib.import_module("gtts").gTTS
             lang_map = {
                 'hi': 'hi', 'ta': 'ta', 'bn': 'bn', 'mr': 'mr',
                 'te': 'te', 'kn': 'kn', 'ml': 'ml', 'gu': 'gu',
