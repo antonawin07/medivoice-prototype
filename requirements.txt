@@ -5,3 +5,4 @@ langdetect
 soundfile
 numpy<2.0
 pydub
+streamlit-webrtc
