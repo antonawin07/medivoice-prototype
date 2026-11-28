@@ -1,14 +1,13 @@
 import hashlib
-import importlib
 import os
 import tempfile
 import time
 from pathlib import Path
 
-try:
-    st = importlib.import_module("streamlit")
-except ImportError:
-    raise SystemExit("Streamlit is not installed. Install it with: python -m pip install streamlit")
+import streamlit as st
+from voice_engine import VoiceEngine
+from language_router import detect_language, get_language_config, format_response
+from medication_db import MedicationDB
 
 VoiceEngine = importlib.import_module("voice_engine").VoiceEngine
 from language_router import detect_language, get_language_config, format_response
