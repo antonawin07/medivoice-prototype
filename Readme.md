@@ -14,25 +14,25 @@ Option 1: Docker (Recommended)
 This method ensures a consistent environment identical to our production build.
 
 ```bash
-# 1. Clone the repository
+1. Clone the repository
 git clone https://github.com/antonawin07/medivoice-prototype.git
 cd medivoice-prototype
 
-# 2. Build and run the container
+2. Build and run the container
 docker compose up --build
 
-# 3. Open your browser
-# The app will be available at: http://localhost:8501
+3. Open your browser
+The app will be available at: http://localhost:8501
 ```
 
 Option 2: Local Python Environment
 If you prefer running natively without Docker:
 
 ```bash
-# 1. Install dependencies
+1. Install dependencies
 pip install -r requirements.txt
 
-# 2. Run the Streamlit app
+2. Run the Streamlit app
 streamlit run app.py
 ```
 
