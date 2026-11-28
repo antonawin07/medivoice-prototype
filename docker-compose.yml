@@ -1,0 +1,11 @@
+services:
+  medivoice:
+    build: .
+    ports:
+      - "8501:8501"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - WHISPER_MODEL_SIZE=tiny
+      - DB_PATH=/app/data/meds.db
+    volumes:
+      - ./data:/app/data

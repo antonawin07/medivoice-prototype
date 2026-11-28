@@ -1,0 +1,8 @@
+streamlit>=1.41.1,<2
+openai-whisper==20231117
+gtts==2.4.0
+langdetect==1.0.9
+soundfile==0.12.1
+numpy==1.24.3
+pydub==0.25.1
+torch --index-url https://download.pytorch.org/whl/cpu
