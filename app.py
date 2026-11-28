@@ -78,12 +78,13 @@ with col1:
         rtc_configuration={"iceServers": [{"urls": ["stun:stun.l.google.com:19302"]}]},
     )
     
-    if ctx.state.playing:
-        st.info("🔴 Recording... Click 'Stop & Process' when done.")
+  if ctx.state.playing:
+        st.info("🔴 Recording active. Click 'Stop & Process' when done.")
         
         if st.button("🛑 Stop & Process"):
-            if ctx.audio_processor and ctx.audio_processor.frames:
-               
+            if ctx.audio_processor and hasattr(ctx.audio_processor, 'frames') and ctx.audio_processor.frames:
+                import numpy as np
+        
                 audio_data = np.concatenate(ctx.audio_processor.frames, axis=0)
                 audio_bytes = audio_data.tobytes()
                 audio_hash = hashlib.sha256(audio_bytes).hexdigest()
@@ -91,30 +92,29 @@ with col1:
                 if audio_hash != st.session_state.voice_audio_hash:
                     st.session_state.voice_result = None
                     st.session_state.action_completed = False
-                    
+
+                with st.spinner("Processing voice..."):
+                    audio_path = None
+                    try:
+                        with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp:
+                            tmp.write(audio_bytes)
+                            audio_path = tmp.name
+                        
+                        result = st.session_state.voice.process_voice_command(audio_path)
+                        st.session_state.voice_result = result
+                        st.session_state.voice_audio_hash = audio_hash
+                        st.session_state.action_completed = False
+                    except Exception as exc:
+                        st.session_state.voice_result = {"status": "error", "error": str(exc)}
+                    finally:
+                        if audio_path and os.path.exists(audio_path):
+                            os.unlink(audio_path)
             else:
-                st.warning("No audio detected. Please try again.")
+                st.warning("No audio detected. Please speak first!")
     else:
-        st.info(" Click 'Start' above to record your voice.")
-
-        if st.button("Process recording", disabled=audio_hash == st.session_state.voice_audio_hash):
-            with st.spinner("Processing voice..."):
-                audio_path = None
-                try:
-                    with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp:
-                        tmp.write(audio_bytes)
-                        audio_path = tmp.name
-                    result = st.session_state.voice.process_voice_command(audio_path)
-                    st.session_state.voice_result = result
-                    st.session_state.voice_audio_hash = audio_hash
-                    st.session_state.action_completed = False
-                except Exception as exc:
-                    st.session_state.voice_result = {"status": "error", "error": str(exc)}
-                    st.session_state.voice_audio_hash = audio_hash
-                finally:
-                    if audio_path and os.path.exists(audio_path):
-                        os.unlink(audio_path)
-
+        st.info("🎤 Click 'Start' above to record your voice.")
+result = st.session_state.voice_result
+if result:
         result = st.session_state.voice_result
         if result:
             if result.get("status") == "success":
