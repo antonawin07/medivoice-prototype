@@ -57,7 +57,7 @@ Try the live prototype hosted on Streamlit Cloud:
 -   CPU Only Inference: Optimized for low-resource environments and cost-effective cloud hosting.
 -   Confidence Thresholding: Commands below 70% confidence trigger a "Please repeat" safety mechanism to prevent incorrect medication logging.
 -   Stateless Design: All user state is managed via Streamlit session state, enabling easy scaling.
--   
+   
 #Problem & Solution
 
 #The Problem
