@@ -181,7 +181,7 @@ with col1:
                 st.write(f"Heard: '{result.get('text', '')}'")
             else:
                 st.error(f"Error: {result.get('error', 'Unknown error')}")
-    else:
+      else:
         st.info("Click above to record. Speak clearly in Hindi, Tamil, Bengali, Marathi, or English.")
 
 with col2:
