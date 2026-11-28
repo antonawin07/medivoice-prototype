@@ -76,10 +76,10 @@ with col1:
         audio_processor_factory=MicRecorder,
         media_stream_constraints={"audio": True, "video": False},
         rtc_configuration={"iceServers": [{"urls": ["stun:stun.l.google.com:19302"]}]},
-    )
+    )  
     
-  if ctx.state.playing:
-        st.info("🔴 Recording active. Click 'Stop & Process' when done.")
+    if ctx.state.playing:
+        st.info("🔴 Recording active...")
         
         if st.button("🛑 Stop & Process"):
             if ctx.audio_processor and hasattr(ctx.audio_processor, 'frames') and ctx.audio_processor.frames:
