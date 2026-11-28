@@ -60,10 +60,10 @@ col1, col2 = st.columns([2, 1])
 
 with col1:
     st.subheader("Speak to MediVoice")
-    audio_value = st.audio_input("Record your message")
+    audio_file = st.file_uploader("Upload audio recording", type=["wav", "mp3", "m4a"])
 
-    if audio_value is not None:
-        audio_bytes = audio_value.getvalue()
+    if audio_file is not None:
+        audio_bytes = audio_file.read()
         audio_hash = hashlib.sha256(audio_bytes).hexdigest()
         if audio_hash != st.session_state.voice_audio_hash:
             st.session_state.voice_result = None
