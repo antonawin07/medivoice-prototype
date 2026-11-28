@@ -182,7 +182,7 @@ with col1:
             else:
                 st.error(f"Error: {result.get('error', 'Unknown error')}")
         else:
-        st.info("Click above to record. Speak clearly in Hindi, Tamil, Bengali, Marathi, or English.")
+             st.info("Click above to record. Speak clearly in Hindi, Tamil, Bengali, Marathi, or English.")
 
 with col2:
     st.subheader("Recent Activity")
