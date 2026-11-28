@@ -9,7 +9,6 @@ from voice_engine import VoiceEngine
 from language_router import detect_language, get_language_config, format_response
 from medication_db import MedicationDB
 
-VoiceEngine = importlib.import_module("voice_engine").VoiceEngine
 from language_router import detect_language, get_language_config, format_response
 from medication_db import MedicationDB
 
