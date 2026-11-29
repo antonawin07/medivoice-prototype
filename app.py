@@ -64,9 +64,10 @@ import numpy as np
 class MicRecorder(AudioProcessorBase):
     def __init__(self):
         self.frames = []
-    def recv(self, frame):
-        self.frames.append(frame.to_ndarray())
-        return frame
+
+    def recv_queued(self, frames):
+        self.frames.extend(frame.to_ndarray() for frame in frames)
+        return frames
 
 with col1:
     st.subheader("Speak to MediVoice")
