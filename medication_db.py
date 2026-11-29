@@ -22,6 +22,10 @@ class MedicationDB:
                     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
                 )
             ''')
+            cursor.execute(
+                "INSERT OR IGNORE INTO users (id, name, preferred_lang) VALUES (?, ?, ?)",
+                (1, "Mr. Sharma", "hi"),
+            )
             cursor.execute('''
                 CREATE TABLE IF NOT EXISTS medications (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -64,6 +68,7 @@ class MedicationDB:
                 (user_id, med_name),
             )
             result = cursor.fetchone()
+
             if result:
                 med_id = result[0]
             else:
@@ -74,7 +79,11 @@ class MedicationDB:
                 med_id = cursor.lastrowid
 
             cursor.execute(
-                "INSERT INTO dose_logs (user_id, medication_id, confidence_score) VALUES (?, ?, ?)",
+                """
+                INSERT INTO dose_logs
+                    (user_id, medication_id, confidence_score)
+                VALUES (?, ?, ?)
+                """,
                 (user_id, med_id, confidence),
             )
 
@@ -85,11 +94,17 @@ class MedicationDB:
             "confidence": confidence,
         }
 
-    def create_refill_order(self, user_id: int, med_name: str, qty: int = 1) -> Dict:
+    def create_refill_order(
+        self, user_id: int, med_name: str, qty: int = 1
+    ) -> Dict:
         with closing(sqlite3.connect(self.db_path)) as conn, conn:
             cursor = conn.cursor()
             cursor.execute(
-                "INSERT INTO refill_orders (user_id, medication_name, quantity) VALUES (?, ?, ?)",
+                """
+                INSERT INTO refill_orders
+                    (user_id, medication_name, quantity)
+                VALUES (?, ?, ?)
+                """,
                 (user_id, med_name, qty),
             )
             order_id = cursor.lastrowid
@@ -98,20 +113,22 @@ class MedicationDB:
             "order_id": order_id,
             "medication": med_name,
             "quantity": qty,
-            "status": "confirmed",
-            "delivery": "Tomorrow by 10 AM",
+            "status": "pending",
         }
 
     def get_user_history(self, user_id: int, limit: int = 10) -> List[Dict]:
         with closing(sqlite3.connect(self.db_path)) as conn:
             conn.row_factory = sqlite3.Row
             cursor = conn.cursor()
-            cursor.execute('''
+            cursor.execute(
+                """
                 SELECT d.taken_at, m.name, d.confidence_score, d.status
                 FROM dose_logs d
                 JOIN medications m ON d.medication_id = m.id
                 WHERE d.user_id = ?
                 ORDER BY d.taken_at DESC
                 LIMIT ?
-            ''', (user_id, limit))
+                """,
+                (user_id, limit),
+            )
             return [dict(row) for row in cursor.fetchall()]
